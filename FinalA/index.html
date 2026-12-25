@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ef">
+    <meta name="description" content="在互動棋盤上觀察生產者與消費者的移動、捕食與繁殖。">
+    <title>生態實驗室｜生產者與消費者</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="生態實驗室首頁">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M24.7 7.3C15 7.1 8.5 10.7 8.5 18.3c0 3.3 2.1 5.5 5.1 5.5 7.3 0 10.7-6.6 11.1-16.5Z" fill="currentColor" opacity=".92"/>
+              <path d="M7 25c2.7-5.6 6.7-9.3 12.6-12.2" stroke="#f5f4ef" stroke-linecap="round" stroke-width="1.8"/>
+            </svg>
+          </span>
+          <span class="brand-copy"><strong>生態實驗室</strong><span>ECOSYSTEM LAB</span></span>
+        </a>
+        <a class="top-link" href="README.md">專案與規則 <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <main id="top">
+        <section class="intro" aria-labelledby="page-title">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>互動生態模擬 <span class="eyebrow-en">FIELD STUDY 01</span></p>
+          <h1 id="page-title">一座小小的<br class="mobile-break">生態系。</h1>
+          <p class="intro-copy">放入生產者與消費者，看看牠們如何在同一張棋盤上移動、覓食，繼續繁衍。</p>
+        </section>
+
+        <section class="workspace" aria-label="生態模擬工作區">
+          <div class="board-panel">
+            <div class="board-heading">
+              <div>
+                <p class="panel-kicker">LIVE HABITAT</p>
+                <h2>棲地觀測</h2>
+              </div>
+              <div class="live-indicator" id="live-indicator"><span class="live-dot"></span><span id="live-label">等待建立</span></div>
+            </div>
+
+            <div class="board-wrap">
+              <div class="board-meta"><span>24 × 80 棋盤</span><span id="board-time">TIME&nbsp;&nbsp;—</span></div>
+              <canvas id="board" class="board-canvas" role="img" aria-label="24 列、80 欄的生態棋盤"></canvas>
+              <div class="board-legend" aria-label="棋盤圖例">
+                <span class="legend-item"><span class="legend-mark producer-mark">P</span>生產者</span>
+                <span class="legend-item"><span class="legend-mark consumer-mark">C</span>消費者</span>
+                <span class="legend-item"><span class="legend-mark empty-mark">·</span>空格</span>
+              </div>
+            </div>
+
+            <div class="board-footer">
+              <span class="board-caption"><span class="caption-spark">✳</span> 每格一隻生物，八個方向皆可移動</span>
+              <span class="board-dimensions">1,920 格可用</span>
+            </div>
+          </div>
+
+          <aside class="side-panel" aria-label="模擬設定與統計">
+            <section class="stats-card" aria-labelledby="stats-title">
+              <div class="section-title-row">
+                <div><p class="panel-kicker">FIELD NOTES</p><h2 id="stats-title">族群觀察</h2></div>
+                <span class="time-chip" id="time-chip">第 0 回合</span>
+              </div>
+              <div class="population-list">
+                <div class="population-row">
+                  <div class="population-label"><span class="species-dot producer-dot"></span><span>生產者</span></div>
+                  <strong id="producer-count">0</strong>
+                </div>
+                <div class="population-row">
+                  <div class="population-label"><span class="species-dot consumer-dot"></span><span>消費者</span></div>
+                  <strong id="consumer-count">0</strong>
+                </div>
+              </div>
+              <div class="population-bar" aria-hidden="true">
+                <span class="population-bar-producer" id="producer-bar"></span>
+                <span class="population-bar-consumer" id="consumer-bar"></span>
+              </div>
+              <div class="bar-labels"><span>生產者</span><span>消費者</span></div>
+            </section>
+
+            <section class="controls-card" aria-labelledby="controls-title">
+              <div class="section-title-row">
+                <div><p class="panel-kicker">SIMULATION</p><h2 id="controls-title">模擬控制</h2></div>
+                <span class="keyboard-hint"><kbd>空白鍵</kbd> 暫停</span>
+              </div>
+              <form id="setup-form" novalidate>
+                <div class="input-grid">
+                  <label class="number-field" for="producer-input">
+                    <span class="field-label">生產者</span>
+                    <span class="field-input-wrap"><span class="field-prefix producer-prefix">P</span><input id="producer-input" name="producers" type="number" min="0" max="1920" step="1" inputmode="numeric" placeholder="例如 80" required></span>
+                  </label>
+                  <label class="number-field" for="consumer-input">
+                    <span class="field-label">消費者</span>
+                    <span class="field-input-wrap"><span class="field-prefix consumer-prefix">C</span><input id="consumer-input" name="consumers" type="number" min="0" max="1920" step="1" inputmode="numeric" placeholder="例如 20" required></span>
+                  </label>
+                </div>
+                <p class="field-note">兩種生物合計最多 1,920 隻</p>
+                <button class="button button-primary" id="start-button" type="submit">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6V4Z" fill="currentColor"/></svg>
+                  <span>建立並開始</span>
+                </button>
+                <p class="form-error" id="form-error" role="alert" aria-live="polite"></p>
+              </form>
+
+              <div class="control-divider"></div>
+              <div class="transport-controls">
+                <button class="button button-secondary" id="pause-button" type="button" disabled aria-label="暫停模擬">
+                  <svg id="pause-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4.5h3v11H6zm5 0h3v11h-3z" fill="currentColor"/></svg>
+                  <span id="pause-label">暫停</span>
+                </button>
+                <button class="button button-icon" id="step-button" type="button" disabled aria-label="前進一個時間單位" title="前進一回合">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 9 6-9 6V4Zm10 0h2v12h-2z" fill="currentColor"/></svg>
+                </button>
+                <button class="button button-icon button-reset" id="reset-button" type="button" disabled aria-label="重新設定" title="重新設定">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 5.5v4h4M5 9a5.5 5.5 0 1 1 .8 4.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/></svg>
+                </button>
+              </div>
+
+              <label class="speed-control" for="speed-input">
+                <span><span>模擬速度</span><strong id="speed-label">一般・0.5 秒／回合</strong></span>
+                <input id="speed-input" type="range" min="120" max="1000" step="10" value="500">
+                <span class="speed-scale"><span>慢</span><span>快</span></span>
+              </label>
+            </section>
+          </aside>
+        </section>
+
+        <section class="rules-section" aria-labelledby="rules-title">
+          <div class="rules-heading"><div><p class="panel-kicker">HOW IT WORKS</p><h2 id="rules-title">每個回合，都發生什麼事？</h2></div><span class="rules-intro">規則清楚，變化自然發生。</span></div>
+          <div class="rules-grid">
+            <article class="rule-card"><span class="rule-number">01</span><div><h3>生產者尋找空間</h3><p>每回合隨機移動一格。第 4 回合改為嘗試在相鄰空位繁殖；沒有空位就原地休息。</p></div><span class="rule-symbol rule-symbol-producer">P</span></article>
+            <article class="rule-card"><span class="rule-number">02</span><div><h3>消費者尋找食物</h3><p>可以移向空格或捕食相鄰生產者。成功捕食後飢餓歸零，並嘗試繁殖一隻。</p></div><span class="rule-symbol rule-symbol-consumer">C</span></article>
+            <article class="rule-card"><span class="rule-number">03</span><div><h3>棋盤記錄每一步</h3><p>先處理生產者，再處理消費者。連續 4 回合沒吃到食物的消費者會死亡。</p></div><span class="rule-symbol rule-symbol-time">↗</span></article>
+          </div>
+          <p class="rules-footnote">新生物從下一回合開始行動；離開棋盤邊界的位置不能移動，也不能繁殖。</p>
+        </section>
+      </main>
+
+      <footer class="site-footer"><span>生態實驗室 <span class="footer-separator">·</span> 生產者與消費者</span><a href="README.md">閱讀完整專案說明 <span aria-hidden="true">↗</span></a></footer>
+    </div>
+  </body>
+</html>

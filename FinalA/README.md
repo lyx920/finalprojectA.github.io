@@ -2,6 +2,10 @@
 
 這是一個使用 C++17 與終端 curses 函式庫製作的文字介面模擬。Windows 使用 PDCurses；Linux 與 macOS 使用 ncurses。
 
+專案也附有可在瀏覽器直接執行的互動網頁。開啟 [`index.html`](index.html) 即可使用；網頁沒有建置步驟或外部執行依賴。
+
+上傳至 GitHub Pages 後，可使用 `https://<帳號>.github.io/<儲存庫>/FinalA/` 開啟網頁。也可以在 GitHub 的儲存庫 **Settings → Pages** 將來源設為 `main` 分支與 `/(root)`，發布後即可由網站網址進入。
+
 ## 功能
 
 - 棋盤固定為 24×80，每個位置最多一隻生物；`.` 代表空格、`P` 代表生產者、`C` 代表消費者。
